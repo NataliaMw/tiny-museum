@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tiny Museum
+
+A personal 3D art gallery that lives in your browser. Upload your images and watch them appear as framed artwork on the walls of an atmospheric, dimly-lit gallery room.
+
+## Features
+
+- **3D Gallery Room** — Walk through a moody, museum-like space with textured walls and wooden floors
+- **Dynamic Art Placement** — Uploaded images are automatically arranged across four walls with proper spacing
+- **Spotlight Lighting** — Each artwork gets its own warm spotlight, creating dramatic gallery lighting
+- **Drag & Drop Upload** — Add images by dragging them onto the upload panel or clicking to browse
+- **Reorderable Collection** — Drag artworks in the side panel to rearrange their wall positions
+- **Persistent Storage** — Your gallery is saved to localStorage and restored on reload
+- **Orbit Controls** — Navigate the 3D space by clicking and dragging to rotate, scrolling to zoom
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) with App Router
+- [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) — React renderer for Three.js
+- [Drei](https://github.com/pmndrs/drei) — Useful helpers for R3F
+- [Three.js](https://threejs.org) — 3D graphics engine
+- [Tailwind CSS](https://tailwindcss.com) — Utility-first styling
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and click the gallery icon in the top-right corner to start adding artwork.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Gallery Capacity
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The gallery supports up to 14 artworks distributed across four walls:
+- Front wall: up to 4 pieces
+- Back wall: up to 4 pieces
+- Left wall: up to 3 pieces
+- Right wall: up to 3 pieces
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
