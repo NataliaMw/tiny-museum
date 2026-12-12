@@ -67,10 +67,10 @@ export default function Museum() {
       {pieces.length === 0 && !panelOpen && (
         <div className="fixed inset-0 flex items-center justify-center pointer-events-none z-10">
           <div className="text-center">
-            <h1 className="text-white/20 text-4xl font-extralight tracking-[0.3em] uppercase mb-4">
+            <h1 className="text-white/60 text-4xl font-extralight tracking-[0.3em] uppercase mb-4">
               Tiny Museum
             </h1>
-            <p className="text-white/10 text-sm tracking-widest">
+            <p className="text-white/50 text-sm tracking-widest">
               Click the gallery icon to add your art
             </p>
           </div>
