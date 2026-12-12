@@ -2,12 +2,15 @@
 
 import * as THREE from "three";
 import { useMemo } from "react";
+import { ROOM_WIDTH, ROOM_DEPTH, ROOM_HEIGHT } from "@/lib/layout";
 
-const ROOM_WIDTH = 16;
-const ROOM_DEPTH = 12;
-const ROOM_HEIGHT = 5;
-
-export { ROOM_WIDTH, ROOM_DEPTH, ROOM_HEIGHT };
+function seededRandom(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state * 1664525 + 1013904223) % 4294967296;
+    return state / 4294967296;
+  };
+}
 
 export default function Room() {
   const floorTexture = useMemo(() => {
@@ -15,11 +18,12 @@ export default function Room() {
     canvas.width = 512;
     canvas.height = 512;
     const ctx = canvas.getContext("2d")!;
+    const random = seededRandom(7);
     ctx.fillStyle = "#1a1412";
     ctx.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 512; i += 64) {
       for (let j = 0; j < 512; j += 64) {
-        const shade = Math.random() * 15 + 20;
+        const shade = random() * 15 + 20;
         ctx.fillStyle = `rgb(${shade}, ${shade - 2}, ${shade - 5})`;
         ctx.fillRect(i, j, 63, 63);
       }
@@ -36,12 +40,13 @@ export default function Room() {
     canvas.width = 256;
     canvas.height = 256;
     const ctx = canvas.getContext("2d")!;
+    const random = seededRandom(11);
     ctx.fillStyle = "#2a1f1f";
     ctx.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 800; i++) {
-      const x = Math.random() * 256;
-      const y = Math.random() * 256;
-      const a = Math.random() * 0.08;
+      const x = random() * 256;
+      const y = random() * 256;
+      const a = random() * 0.08;
       ctx.fillStyle = `rgba(255,255,255,${a})`;
       ctx.fillRect(x, y, 2, 2);
     }

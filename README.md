@@ -1,41 +1,39 @@
 # Tiny Museum
 
-A personal 3D art gallery that lives in your browser. Upload your images and watch them appear as framed artwork on the walls of an atmospheric, dimly-lit gallery room.
+A dimly lit 3D gallery in your browser that hangs your own pictures.
 
-## Features
+![A dark gallery room with four framed pictures on the wall, each under its own warm spotlight](./docs/screenshot.png)
 
-- **3D Gallery Room** — Walk through a moody, museum-like space with textured walls and wooden floors
-- **Dynamic Art Placement** — Uploaded images are automatically arranged across four walls with proper spacing
-- **Spotlight Lighting** — Each artwork gets its own warm spotlight, creating dramatic gallery lighting
-- **Drag & Drop Upload** — Add images by dragging them onto the upload panel or clicking to browse
-- **Reorderable Collection** — Drag artworks in the side panel to rearrange their wall positions
-- **Persistent Storage** — Your gallery is saved to localStorage and restored on reload
-- **Orbit Controls** — Navigate the 3D space by clicking and dragging to rotate, scrolling to zoom
+Live: https://nataliamw.github.io/tiny-museum/
 
-## Tech Stack
+Drop in images and they are framed and hung on the walls, each with its own spotlight. Drag to look around, scroll to move closer. Your gallery is saved in your browser, so it is still there when you come back.
 
-- [Next.js](https://nextjs.org) with App Router
-- [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) — React renderer for Three.js
-- [Drei](https://github.com/pmndrs/drei) — Useful helpers for R3F
-- [Three.js](https://threejs.org) — 3D graphics engine
-- [Tailwind CSS](https://tailwindcss.com) — Utility-first styling
+## Use it
 
-## Getting Started
+- Click the gallery icon in the top-right corner, then drop images on the panel or click to browse.
+- Drag entries in the list to change where they hang.
+- Up to 14 pieces: 4 on the back wall, 4 on the front, 3 on each side wall.
+- Large photos are shrunk to 1024 px on the long edge before they are saved, so a full camera roll does not fill the browser storage.
+- Nothing is uploaded anywhere. Pictures stay in `localStorage` on your machine.
+
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and click the gallery icon in the top-right corner to start adding artwork.
+Open http://localhost:3000. Other scripts: `npm test`, `npm run lint`, `npm run build` (static export into `out/`).
 
-## Gallery Capacity
+Built with Next.js, React Three Fiber, drei and Three.js. The wall layout lives in `src/lib/layout.ts` and has tests.
 
-The gallery supports up to 14 artworks distributed across four walls:
-- Front wall: up to 4 pieces
-- Back wall: up to 4 pieces
-- Left wall: up to 3 pieces
-- Right wall: up to 3 pieces
+The screenshot uses generated placeholder pictures, not art.
+
+## What I would do next
+
+Walk with the keyboard instead of orbiting from one spot, and give each frame a small caption you can edit.
+
+Built by Natalia Mawyin in Guayaquil.
 
 ## License
 

@@ -12,6 +12,19 @@ interface UploadPanelProps {
   onToggle: () => void;
 }
 
+const MAX_EDGE = 1024;
+
+function shrinkToJpeg(img: HTMLImageElement) {
+  const scale = Math.min(1, MAX_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+  const width = Math.round(img.naturalWidth * scale);
+  const height = Math.round(img.naturalHeight * scale);
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  canvas.getContext("2d")!.drawImage(img, 0, 0, width, height);
+  return { dataUrl: canvas.toDataURL("image/jpeg", 0.85), width, height };
+}
+
 export default function UploadPanel({ pieces, onAdd, onRemove, onReorder, isOpen, onToggle }: UploadPanelProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const dragItem = useRef<number | null>(null);
@@ -28,9 +41,7 @@ export default function UploadPanel({ pieces, onAdd, onRemove, onReorder, isOpen
             const piece: ArtPiece = {
               id: crypto.randomUUID(),
               name: file.name.replace(/\.[^.]+$/, ""),
-              dataUrl,
-              width: img.naturalWidth,
-              height: img.naturalHeight,
+              ...shrinkToJpeg(img),
             };
             onAdd(piece);
           };

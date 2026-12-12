@@ -10,17 +10,18 @@ interface ArtFrameProps {
   piece: ArtPiece;
   position: [number, number, number];
   rotation: [number, number, number];
+  maxWidth: number;
 }
 
-function ArtFrameInner({ piece, position, rotation }: ArtFrameProps) {
+function ArtFrameInner({ piece, position, rotation, maxWidth }: ArtFrameProps) {
   const groupRef = useRef<THREE.Group>(null);
   const spotRef = useRef<THREE.SpotLight>(null);
   const texture = useTexture(piece.dataUrl);
 
   const aspect = piece.width / piece.height;
-  const frameHeight = 1.8;
-  const frameWidth = frameHeight * aspect;
   const border = 0.08;
+  const frameHeight = Math.min(1.8, (maxWidth - border * 2) / aspect);
+  const frameWidth = frameHeight * aspect;
 
   const spotTarget = useMemo(() => {
     const target = new THREE.Object3D();
@@ -50,7 +51,7 @@ function ArtFrameInner({ piece, position, rotation }: ArtFrameProps) {
       <spotLight
         ref={spotRef}
         position={spotOffset}
-        intensity={12}
+        intensity={160}
         angle={0.5}
         penumbra={0.7}
         distance={8}
